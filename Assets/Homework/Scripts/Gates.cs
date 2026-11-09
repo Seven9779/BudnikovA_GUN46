@@ -4,19 +4,18 @@ namespace Game.Gameplay
 {
     public class Gates : MonoBehaviour
     {
-        private Rigidbody _rb;
         private int _score;
-
-
+        
         private void OnTriggerEnter(Collider other)
         {
-            if (!other.TryGetComponent<Rigidbody>(out var rb))
+            if (!other.TryGetComponent<Ball>(out var ball))
             {
-                Debug.Log("Rb not found");
+                Debug.Log("Ball not found");
             }
 
             else
             {
+                Destroy(other.gameObject);
                 _score++;
                 Debug.Log($"Current Score: {_score}");
             }

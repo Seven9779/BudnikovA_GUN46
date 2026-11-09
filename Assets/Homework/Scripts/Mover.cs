@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Game.Gameplay
 {
@@ -27,23 +25,28 @@ namespace Game.Gameplay
         {
             while (true)
             {
-                Vector3 targetPosition = _move ? _start : _end;
+                yield return Move(_start, _end);
+                yield return new WaitForSeconds(_delay);
+                yield return Move(_end, _start);
+                yield return new WaitForSeconds(_delay);
+            }
+        }
 
-               transform.position = Vector3.MoveTowards(
-                    _rb.position,
-                    targetPosition,
-                    _speed * Time.deltaTime);
 
-                if (Vector3.Distance(_rb.position, targetPosition) <= 0.1f)
-                {
-                    _move = !_move;
-                    yield return new WaitForSeconds(_delay);
-                }
+        private IEnumerator Move(Vector3 from, Vector3 to)
+        {
+            _rb.position = from;
+            while (Vector3.Distance(_rb.position, to) > 0.1f)
+            {
+                _rb.MovePosition(
+                    Vector3.MoveTowards(
+                        _rb.position,
+                        to,
+                        _speed * Time.fixedDeltaTime
+                    )
+                );
 
-                else
-                {
-                    yield return null;
-                }
+                yield return new WaitForFixedUpdate();
             }
         }
 
