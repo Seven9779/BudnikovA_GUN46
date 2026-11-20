@@ -276,7 +276,7 @@ MonoBehaviour:
       m_Calls: []
   _parentNewObjectsUnderSceneContext: 0
   _contractNames:
-  - Main
+  - 
   _parentContractNames: []
 --- !u!4 &320313611
 Transform:
