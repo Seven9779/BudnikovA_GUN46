@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f23d6816e94db189336f15c0745320, type: 3}
+  m_Name: CheckerPaletteSettings
+  m_EditorClassIdentifier: 
+  _onePlayer: {fileID: 2100000, guid: 15f958d72b4cfc34b951c9c662c44e87, type: 2}
+  _twoPlayer: {fileID: 2100000, guid: f549e6ea9b09cb34a9945de44d9600fc, type: 2}
